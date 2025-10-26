@@ -1,0 +1,12 @@
+# docker-compose.yml ATUALIZADO
+services:
+  repositorio:
+    image: nginx:alpine
+    container_name: repositorio_softwares
+    ports:
+      - "8088:80"    # MUDEI para 8088 (geralmente livre)
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+      - ./softwares:/usr/share/nginx/html/softwares
+      - ./nginx.conf:/etc/nginx/nginx.conf
+    restart: unless-stopped
